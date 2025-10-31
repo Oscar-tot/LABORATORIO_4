@@ -1,0 +1,86 @@
+<div class="client-list-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>Gestión de Clientes</h1>
+    <a routerLink="/clients/new" class="btn btn-primary">
+      <i class="fas fa-plus"></i> Nuevo Cliente
+    </a>
+  </div>
+
+  <!-- Search -->
+  <div class="search-container">
+    <div class="search-input-group">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Buscar por nombre, apellido, email o NIT..."
+        class="form-control"
+        (keyup.enter)="searchClients()"
+      />
+      <button type="button" class="btn btn-outline-primary" (click)="searchClients()">
+        <i class="fas fa-search"></i>
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="clearSearch()" *ngIf="searchTerm">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <!-- Clients Table -->
+  <div *ngIf="!loading" class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre Completo</th>
+          <th>Email</th>
+          <th>NIT</th>
+          <th>Fecha Creación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let client of clients">
+          <td>{{ client.firstName }} {{ client.lastName }}</td>
+          <td>{{ client.email || 'No registrado' }}</td>
+          <td>{{ client.nit }}</td>
+          <td>{{ client.createdAt | date:'short' }}</td>
+          <td>
+            <div class="btn-group" role="group">
+              <a [routerLink]="['/clients/edit', client.id]" class="btn btn-sm btn-outline-primary">
+                <i class="fas fa-edit"></i> Editar
+              </a>
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteClient(client)">
+                <i class="fas fa-trash"></i> Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- No results -->
+    <div *ngIf="clients.length === 0" class="text-center py-4">
+      <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i>
+        {{ searchTerm ? 'No se encontraron clientes con ese criterio de búsqueda.' : 'No hay clientes registrados.' }}
+      </div>
+      <a *ngIf="!searchTerm" routerLink="/clients/new" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Agregar primer cliente
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="navigation mt-4">
+    <a routerLink="/products" class="btn btn-outline-secondary">
+      <i class="fas fa-box"></i> Ver Productos
+    </a>
+  </div>
+</div>

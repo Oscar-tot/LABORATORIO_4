@@ -1,0 +1,119 @@
+<div class="client-form-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>{{ isEditMode ? 'Editar Cliente' : 'Nuevo Cliente' }}</h1>
+    <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+      <i class="fas fa-arrow-left"></i> Volver a lista
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div *ngIf="!loading" class="form-container">
+    <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <!-- First Name -->
+        <div class="col-md-6 mb-3">
+          <label for="firstName" class="form-label">
+            Nombre <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="firstName"
+            class="form-control"
+            formControlName="firstName"
+            [class.is-invalid]="isFieldInvalid('firstName')"
+            placeholder="Ingrese el nombre"
+          />
+          <div *ngIf="isFieldInvalid('firstName')" class="invalid-feedback">
+            {{ getFieldError('firstName') }}
+          </div>
+        </div>
+
+        <!-- Last Name -->
+        <div class="col-md-6 mb-3">
+          <label for="lastName" class="form-label">
+            Apellido <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="lastName"
+            class="form-control"
+            formControlName="lastName"
+            [class.is-invalid]="isFieldInvalid('lastName')"
+            placeholder="Ingrese el apellido"
+          />
+          <div *ngIf="isFieldInvalid('lastName')" class="invalid-feedback">
+            {{ getFieldError('lastName') }}
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Email -->
+        <div class="col-md-6 mb-3">
+          <label for="email" class="form-label">
+            Email
+          </label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            formControlName="email"
+            [class.is-invalid]="isFieldInvalid('email')"
+            placeholder="correo@ejemplo.com"
+          />
+          <div *ngIf="isFieldInvalid('email')" class="invalid-feedback">
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <!-- NIT -->
+        <div class="col-md-6 mb-3">
+          <label for="nit" class="form-label">
+            NIT <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="nit"
+            class="form-control"
+            formControlName="nit"
+            [class.is-invalid]="isFieldInvalid('nit')"
+            placeholder="Ingrese el NIT"
+          />
+          <div *ngIf="isFieldInvalid('nit')" class="invalid-feedback">
+            {{ getFieldError('nit') }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="onCancel()"
+          [disabled]="submitting"
+        >
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+        
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="submitting || clientForm.invalid"
+        >
+          <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!submitting" class="fas fa-save"></i>
+          {{ submitting ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }} Cliente
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
